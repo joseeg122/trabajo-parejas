@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Taller Final - Ejercicio 11</title>
+</head>
+<body>
+    <h1>pantalla de jose</h1>
+    <div id="mensaje"></div>
+
+    <script>
+        //Preguntar datos
+        let nombre = prompt("¿Cuál es tu nombre?");
+        let fechaNac = prompt("Ingresa tu fecha de nacimiento (AAAA-MM-DD)");
+
+        // Punto 4c: Calcular edad
+        let hoy = new Date();
+        let cumple = new Date(fechaNac);
+        let edad = hoy.getFullYear() - cumple.getFullYear();
+
+        // Mostrar en pantalla
+        document.getElementById("mensaje").innerHTML = "<h2>Bienvenido " + nombre + ". Tienes " + edad + " años.</h2>";
+
+        //Validación de mayoría de edad
+        if (edad < 18) {
+            alert("Eres menor de edad. Redireccionando...");
+            window.location.href = "https://www.google.com"; 
+        } else {
+            console.log("Acceso permitido para mayor de edad");
+        }
+    </script>
+</body>
+</html>
